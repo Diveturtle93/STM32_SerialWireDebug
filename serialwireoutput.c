@@ -1,5 +1,5 @@
 //----------------------------------------------------------------------
-// Titel	:	SerialWireOutput.c
+// Titel	:	serialwireoutput.c
 //----------------------------------------------------------------------
 // Sprache	:	C
 // Datum	:	22.08.2025
@@ -21,7 +21,7 @@
 
 // Einfuegen der eigenen Include Dateien
 //----------------------------------------------------------------------
-#include "SerialWireOutput.h"
+#include "serialwireoutput.h"
 //----------------------------------------------------------------------
 
 // Debug Nachricht ueber SWO senden
