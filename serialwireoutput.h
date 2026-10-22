@@ -3,13 +3,12 @@
 //----------------------------------------------------------------------
 // Sprache	:	C
 // Datum	:	22.08.2025
-// Version	:	1.0
 // Autor	:	Diveturtle93
 // Projekt	:	Serial Wire Output, Serial Wire Debug
 // Quelle	:	
 //----------------------------------------------------------------------
 
-// Saveguard symbol
+// Sicherheitssymbol
 //----------------------------------------------------------------------
 #pragma once
 //----------------------------------------------------------------------
@@ -30,15 +29,15 @@
 
 //----------------------------------------------------------------------
 
-// Einfuegen der eigenen Include Dateien
+// Einfuegen der eigenen Include-Dateien
 //----------------------------------------------------------------------
 
 //----------------------------------------------------------------------
 
-// Definiere Debug Symbol
+// Definiere Debug-Symbole
 //----------------------------------------------------------------------
 #ifdef DEBUG
-	#define DEBUG_SWO
+	#define DEBUG_SERIALWIREOUTPUT
 #endif
 //----------------------------------------------------------------------
 
@@ -47,14 +46,14 @@
 #define SERIALWIREOUTPUT_MAJOR					0
 #define SERIALWIREOUTPUT_MINOR					0
 #define SERIALWIREOUTPUT_PATCH					0
-#define SERIALWIREOUTPUT_DEV					0
+#define SERIALWIREOUTPUT_DEV					1
 //----------------------------------------------------------------------
 
 // Funktionen definieren
 //----------------------------------------------------------------------
-void ITM_SendString(char *text);
-void ITM_SendNumber(long number);
-void ITM_SendFloat(double number, int digits);
+void ITM_SendString (char *text);
+void ITM_SendNumber (long number);
+void ITM_SendFloat (double number, int digits);
 //----------------------------------------------------------------------
 
 #endif /* INC_SERIALWIREOUTPUT_H_ */

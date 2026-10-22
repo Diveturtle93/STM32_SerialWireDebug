@@ -3,7 +3,6 @@
 //----------------------------------------------------------------------
 // Sprache	:	C
 // Datum	:	22.08.2025
-// Version	:	1.0
 // Autor	:	Diveturtle93
 // Projekt	:	Serial Wire Output, Serial Wire Debug
 // Quelle	:	
@@ -19,9 +18,14 @@
 #include "main.h"
 //----------------------------------------------------------------------
 
-// Einfuegen der eigenen Include Dateien
+// Einfuegen der eigenen Include-Dateien
 //----------------------------------------------------------------------
 #include "serialwireoutput.h"
+//----------------------------------------------------------------------
+
+// Variablen definieren
+//----------------------------------------------------------------------
+
 //----------------------------------------------------------------------
 
 // Debug Nachricht ueber SWO senden
@@ -31,7 +35,7 @@
 //----------------------------------------------------------------------
 void ITM_SendString (char *text)
 {
-#ifdef DEBUG_SWO
+#ifdef DEBUG_SERIALWIREOUTPUT
 	// So lange *text != '\0', also ungleich dem "String-Endezeichen(Terminator)"
 	while (*text)															// Starte Pointerschleife
 	{
@@ -46,7 +50,7 @@ void ITM_SendString (char *text)
 //----------------------------------------------------------------------
 void ITM_SendNumber (long number)
 {
-#ifdef DEBUG_SWO
+#ifdef DEBUG_SERIALWIREOUTPUT
 	// Variablen definieren
 	unsigned char buf[8 * sizeof(long)];
 	unsigned int i = 0;
@@ -86,7 +90,7 @@ void ITM_SendNumber (long number)
 //----------------------------------------------------------------------
 void ITM_SendFloat (double number, int digits)
 {
-#ifdef DEBUG_SWO
+#ifdef DEBUG_SERIALWIREOUTPUT
 	int i = 0;
 
 	// Wenn Zahl negativ ist
@@ -110,9 +114,9 @@ void ITM_SendFloat (double number, int digits)
 	// Ziehe Integer Wert aus der Zahl
 	unsigned long int_part = (unsigned long) number;						// Integerwert in Float formatieren
 	double remainder = (double)(number - (double)int_part);					// Nachkommastellen isolieren
-	ITM_SendNumber(int_part);												// Sende Intergerwert
+	ITM_SendNumber(int_part);												// Sende Integerwert
 
-	// Wenn Nachkommastellen groeßer 0 ist
+	// Wenn Nachkommastellen groesser 0 ist
 	if (digits > 0)
 	{
 		ITM_SendChar('.');													// Sende Dezimalpunkt
@@ -123,10 +127,10 @@ void ITM_SendFloat (double number, int digits)
 	// Solange Ziffern senden wie Nachkommastellen benoetigt werden
 	while (digits-- > 0)
 	{
-		remainder = remainder * 10.0;										// Nachkommastelle in Interger umrechnen
-		toprint = (int)remainder;											// Nachkommastelle in Interger umrechnen
+		remainder = remainder * 10.0;										// Nachkommastelle in Integer umrechnen
+		toprint = (int)remainder;											// Nachkommastelle in Integer umrechnen
 		ITM_SendNumber(toprint);											// Sende Ziffer
-		remainder = remainder - toprint;									// Intergerwerte aus Float rausrechnen
+		remainder = remainder - toprint;									// Integerwerte aus Float rausrechnen
 	}
 #endif
 }
